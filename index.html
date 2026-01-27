@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tết Bính Ngọ 2026 Countdown</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee2b3b",
+                        "gold": "#FFD700",
+                        "background-light": "#fcf8f8",
+                        "background-dark": "#1a080a",
+                        "deep-red": "#482326",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: "Plus Jakarta Sans", sans-serif; overflow-x: hidden; }
+        .tet-gradient { background: linear-gradient(135deg, #ee2b3b 0%, #b91c1c 100%); }
+        .gold-text {
+            background: linear-gradient(to bottom, #FFD700, #FDB931);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .blossom-pattern {
+            background-image: radial-gradient(#FFD700 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            opacity: 0.1;
+        }
+        .golden-text {
+            background: linear-gradient(to bottom, #FFFACD 0%, #FFD700 50%, #DAA520 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.5));
+        }
+        
+        /* Liquid Glass Style */
+        .liquid-nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+        .dark .liquid-nav {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        @keyframes liquid-in {
+            0% { opacity: 0; transform: translateY(-10px) scale(0.95); filter: blur(4px); }
+            100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
+        .animate-liquid {
+            animation: liquid-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        .peach-blossom {
+            position: fixed;
+            top: -20px;
+            color: #ffb7c5;
+            pointer-events: none;
+            z-index: 0;
+            user-select: none;
+        }
+        .animate-float-1 { animation: float 15s linear infinite; left: 10%; }
+        .animate-float-2 { animation: float 18s linear infinite; left: 25%; animation-delay: 2s; }
+        .animate-float-3 { animation: float 14s linear infinite; left: 45%; animation-delay: 5s; }
+        .animate-float-4 { animation: float 20s linear infinite; left: 65%; animation-delay: 1s; }
+        .animate-float-5 { animation: float 16s linear infinite; left: 85%; animation-delay: 7s; }
+
+        /* Fireworks */
+        @keyframes firework {
+          0% { transform: translate(-50%, 60vh); width: 0.5vmin; opacity: 1; }
+          50% { width: 0.5vmin; opacity: 1; }
+          100% { width: 45vmin; opacity: 0; }
+        }
+        .firework, .firework::before, .firework::after {
+          content: "";
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          aspect-ratio: 1;
+          background: radial-gradient(circle, #ff0 0.2vmin, #0000 0) 50% 00%,
+            radial-gradient(circle, #ff0 0.3vmin, #0000 0) 00% 50%,
+            radial-gradient(circle, #ff0 0.5vmin, #0000 0) 50% 99%,
+            radial-gradient(circle, #ff0 0.2vmin, #0000 0) 99% 50%,
+            radial-gradient(circle, #ff0 0.3vmin, #0000 0) 80% 90%,
+            radial-gradient(circle, #ff0 0.5vmin, #0000 0) 95% 90%,
+            radial-gradient(circle, #ff0 0.5vmin, #0000 0) 10% 60%,
+            radial-gradient(circle, #ff0 0.2vmin, #0000 0) 31% 80%,
+            radial-gradient(circle, #ff0 0.3vmin, #0000 0) 80% 10%,
+            radial-gradient(circle, #ff0 0.2vmin, #0000 0) 90% 23%,
+            radial-gradient(circle, #ff0 0.3vmin, #0000 0) 45% 20%,
+            radial-gradient(circle, #ff0 0.5vmin, #0000 0) 13% 24%;
+          background-size: 0.5vmin 0.5vmin;
+          background-repeat: no-repeat;
+          animation: firework 2s infinite;
+        }
+        .firework::before { transform: translate(-50%, -50%) rotate(25deg) !important; }
+        .firework::after { transform: translate(-50%, -50%) rotate(-37deg) !important; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #ee2b3b; border-radius: 10px; }
+        
+        .hidden { display: none; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#1b0d0f] dark:text-white transition-colors duration-300">
+    <!-- Floating Blossoms -->
+    <div class="peach-blossom animate-float-1 text-4xl">🌸</div>
+    <div class="peach-blossom animate-float-2 text-3xl">🌸</div>
+    <div class="peach-blossom animate-float-3 text-5xl">🌸</div>
+    <div class="peach-blossom animate-float-4 text-4xl">🌸</div>
+    <div class="peach-blossom animate-float-5 text-3xl">🌸</div>
+
+    <!-- App Container -->
+    <div id="app" class="relative flex flex-col min-h-screen">
+        <!-- Header -->
+        <div class="border-b border-[#f3e7e8] dark:border-[#3d2023] w-full sticky top-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md z-50">
+            <header class="relative z-[60] flex items-center justify-between w-full max-w-[1200px] px-6 lg:px-10 py-5 mx-auto text-[#1b0d0f] dark:text-white">
+                <a href="#" onclick="showPage('home'); return false;" class="flex items-center gap-4 text-primary group">
+                    <div class="size-10 flex items-center justify-center bg-primary rounded-2xl text-white group-hover:rotate-12 transition-transform shadow-lg shadow-primary/20">
+                        <span class="material-symbols-outlined text-2xl">celebration</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <h2 class="text-xl font-black leading-none tracking-tighter text-[#1b0d0f] dark:text-white">Tết 2026</h2>
+                        <span class="text-[9px] font-bold uppercase tracking-[0.2em] text-primary">Bính Ngọ</span>
+                    </div>
+                </a>
+                
+                <div class="flex flex-1 justify-end gap-3 items-center">
+                    <!-- Desktop Navigation -->
+                    <nav class="hidden md:flex items-center gap-3 p-1.5 rounded-[22px] liquid-nav border border-white/20 dark:border-white/5">
+                        <a href="#" onclick="showPage('home'); return false;" class="nav-link animate-liquid flex items-center gap-2 px-5 py-2.5 rounded-[18px] text-sm font-bold transition-all active:scale-95 whitespace-nowrap hover:bg-white/40 dark:hover:bg-white/10 hover:text-primary">
+                            <span class="material-symbols-outlined text-[18px]">home</span>
+                            Trang chủ
+                        </a>
+                        <a href="#" onclick="showPage('intl'); return false;" class="nav-link animate-liquid flex items-center gap-2 px-5 py-2.5 rounded-[18px] text-sm font-bold transition-all active:scale-95 whitespace-nowrap hover:bg-white/40 dark:hover:bg-white/10 hover:text-primary">
+                            <span class="material-symbols-outlined text-[18px]">language</span>
+                            Bản quốc tế
+                        </a>
+                        <a href="#" onclick="showPage('dashboard'); return false;" class="nav-link animate-liquid flex items-center gap-2 px-5 py-2.5 rounded-[18px] text-sm font-bold transition-all active:scale-95 whitespace-nowrap hover:bg-white/40 dark:hover:bg-white/10 hover:text-primary">
+                            <span class="material-symbols-outlined text-[18px]">person</span>
+                            Cá nhân
+                        </a>
+                        <a href="#" onclick="showPage('eve'); return false;" class="nav-link animate-liquid flex items-center gap-2 px-5 py-2.5 rounded-[18px] text-sm font-bold transition-all active:scale-95 whitespace-nowrap hover:bg-white/40 dark:hover:bg-white/10 hover:text-primary">
+                            <span class="material-symbols-outlined text-[18px]">celebration</span>
+                            Giao thừa
+                        </a>
+                    </nav>
+                    
+                    <div class="flex gap-2 items-center">
+                        <!-- Share Button -->
+                        <button onclick="handleShare()" class="hidden md:flex min-w-[100px] cursor-pointer items-center justify-center rounded-[18px] h-11 px-6 text-sm font-black transition-all hover:scale-105 active:scale-95 bg-primary text-white shadow-xl shadow-primary/30 hover:bg-red-600">
+                            <span class="truncate uppercase tracking-wider">Chia sẻ</span>
+                        </button>
+                        
+                        <!-- Mobile Share Button -->
+                        <button onclick="handleShare()" class="md:hidden size-10 flex items-center justify-center rounded-[18px] bg-primary text-white shadow-lg transition-all hover:scale-105 active:scale-95">
+                            <span class="material-symbols-outlined text-[20px]">share</span>
+                        </button>
+                        
+                        <!-- Mobile Menu Button -->
+                        <button onclick="toggleMobileMenu()" class="md:hidden size-10 flex items-center justify-center rounded-[18px] bg-primary/10 text-primary dark:bg-white/10 dark:text-white transition-all hover:scale-105 active:scale-95">
+                            <span class="material-symbols-outlined text-[24px]" id="mobile-menu-icon">menu</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="hidden md:hidden fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm" onclick="toggleMobileMenu()">
+            <div class="absolute top-20 right-4 left-4 bg-white dark:bg-gray-900 rounded-[32px] p-6 shadow-2xl border border-gray-200 dark:border-white/10 animate-fade-in" onclick="event.stopPropagation()">
+                <nav class="flex flex-col gap-3">
+                    <a href="#" onclick="showPage('home'); toggleMobileMenu(); return false;" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-primary/10 dark:hover:bg-white/10 transition-all active:scale-95">
+                        <span class="material-symbols-outlined text-primary text-2xl">home</span>
+                        <span class="font-bold text-gray-800 dark:text-white">Trang chủ</span>
+                    </a>
+                    <a href="#" onclick="showPage('intl'); toggleMobileMenu(); return false;" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-primary/10 dark:hover:bg-white/10 transition-all active:scale-95">
+                        <span class="material-symbols-outlined text-primary text-2xl">language</span>
+                        <span class="font-bold text-gray-800 dark:text-white">Bản quốc tế</span>
+                    </a>
+                    <a href="#" onclick="showPage('dashboard'); toggleMobileMenu(); return false;" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-primary/10 dark:hover:bg-white/10 transition-all active:scale-95">
+                        <span class="material-symbols-outlined text-primary text-2xl">person</span>
+                        <span class="font-bold text-gray-800 dark:text-white">Cá nhân</span>
+                    </a>
+                    <a href="#" onclick="showPage('eve'); toggleMobileMenu(); return false;" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-primary/10 dark:hover:bg-white/10 transition-all active:scale-95">
+                        <span class="material-symbols-outlined text-primary text-2xl">celebration</span>
+                        <span class="font-bold text-gray-800 dark:text-white">Giao thừa</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main id="mainContent" class="flex-1 flex flex-col items-center py-10 px-6">
+            <!-- Trang chủ -->
+            <div id="page-home" class="page-content max-w-[1000px] w-full flex flex-col gap-10">
+                <section class="relative overflow-hidden rounded-[40px] tet-gradient p-1 bg-primary shadow-2xl">
+                    <div class="absolute inset-0 blossom-pattern"></div>
+                    <div class="relative flex flex-col items-center justify-center text-center py-20 px-6 md:py-28 rounded-[calc(2.5rem-4px)]">
+                        <div class="flex items-center gap-3 mb-6 bg-white/10 backdrop-blur-md px-5 py-2 rounded-full border border-white/20">
+                            <span class="material-symbols-outlined text-gold text-sm animate-pulse">auto_awesome</span>
+                            <span class="text-white text-[10px] md:text-xs font-black tracking-[0.3em] uppercase">Chào Xuân Bính Ngọ 2026</span>
+                            <span class="material-symbols-outlined text-gold text-sm animate-pulse">auto_awesome</span>
+                        </div>
+                        <h1 class="text-white text-5xl md:text-7xl font-black leading-tight mb-4 drop-shadow-2xl uppercase tracking-tighter">Tết Đang Đến!</h1>
+                        <div class="mt-10 flex flex-col items-center group">
+                            <div id="countdown-days" class="text-[140px] md:text-[220px] font-black leading-none gold-text drop-shadow-[0_20px_50px_rgba(255,215,0,0.3)] transition-transform duration-700 group-hover:scale-105 select-none">0</div>
+                            <div class="text-white/90 text-2xl md:text-4xl font-black tracking-[0.3em] -mt-6 uppercase italic">Ngày Còn Lại</div>
+                        </div>
+                        <p class="mt-12 text-white/70 max-w-xl text-sm md:text-base leading-relaxed font-medium">
+                            Hãy chuẩn bị một tâm thế thật tốt để đón chào những điều may mắn và rực rỡ nhất trong năm mới 2026.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="grid md:grid-cols-2 gap-6 items-center">
+                    <div class="flex flex-col gap-6">
+                        <h2 class="text-3xl font-black text-primary uppercase">Gieo quẻ may mắn</h2>
+                        <p class="text-gray-500 dark:text-gray-400">Nhận một lời nhắn nhủ ý nghĩa cho hành trình sắp tới của bạn.</p>
+                        <button onclick="generateFortune()" id="fortune-btn" class="flex items-center justify-center gap-3 w-fit bg-primary text-white px-8 py-4 rounded-2xl font-black uppercase text-sm shadow-xl shadow-primary/20 hover:scale-105 active:scale-95 transition-all disabled:opacity-50">
+                            <span class="material-symbols-outlined">auto_fix</span>
+                            Gieo quẻ ngay
+                        </button>
+                    </div>
+                    <div id="fortune-display" class="p-8 rounded-[32px] min-h-[150px] flex items-center justify-center text-center transition-all bg-gray-100 dark:bg-white/5 border-2 border-dashed border-gray-200 dark:border-white/10">
+                        <p class="text-gray-400 italic font-medium">Lộc xuân đang đợi bạn chạm vào...</p>
+                    </div>
+                </section>
+
+                <section class="flex flex-col gap-6">
+                    <div class="flex items-center justify-between px-2">
+                        <h2 class="text-[#1b0d0f] dark:text-white text-2xl font-black uppercase tracking-tight">Văn hóa ngày Tết</h2>
+                        <div class="h-[2px] flex-1 mx-6 bg-primary/10"></div>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="relative group h-80 overflow-hidden rounded-[32px] flex flex-col justify-end p-8 shadow-xl border border-primary/5">
+                            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.1)), url('https://picsum.photos/seed/tet1/800/600')"></div>
+                            <div class="relative z-10 transform transition-transform duration-500 group-hover:-translate-y-2">
+                                <h3 class="text-white font-black text-2xl mb-2 italic">Ẩm Thực Ngày Tết</h3>
+                                <p class="text-white/70 text-sm leading-relaxed line-clamp-2 font-medium">Bánh Chưng, Bánh Tét và những món ăn truyền thống mang đậm hương vị quê hương.</p>
+                            </div>
+                        </div>
+                        <div class="relative group h-80 overflow-hidden rounded-[32px] flex flex-col justify-end p-8 shadow-xl border border-primary/5">
+                            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.1)), url('https://picsum.photos/seed/tet2/800/600')"></div>
+                            <div class="relative z-10 transform transition-transform duration-500 group-hover:-translate-y-2">
+                                <h3 class="text-white font-black text-2xl mb-2 italic">Chợ Hoa Tết</h3>
+                                <p class="text-white/70 text-sm leading-relaxed line-clamp-2 font-medium">Sắc đào, sắc mai rực rỡ khắp phố phường báo hiệu một mùa xuân mới lại về.</p>
+                            </div>
+                        </div>
+                        <div class="relative group h-80 overflow-hidden rounded-[32px] flex flex-col justify-end p-8 shadow-xl border border-primary/5">
+                            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.1)), url('https://picsum.photos/seed/tet3/800/600')"></div>
+                            <div class="relative z-10 transform transition-transform duration-500 group-hover:-translate-y-2">
+                                <h3 class="text-white font-black text-2xl mb-2 italic">Lì Xì May Mắn</h3>
+                                <p class="text-white/70 text-sm leading-relaxed line-clamp-2 font-medium">Phong bao đỏ mang lời chúc bình an và tài lộc cho trẻ nhỏ và người già.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Bản quốc tế -->
+            <div id="page-intl" class="page-content hidden max-w-[1000px] w-full flex flex-col gap-10">
+                <section class="relative overflow-hidden rounded-[40px] bg-gradient-to-br from-amber-500 via-orange-500 to-red-500 p-1 shadow-2xl">
+                    <div class="absolute inset-0 blossom-pattern"></div>
+                    <div class="relative flex flex-col items-center justify-center text-center py-20 px-6 md:py-28">
+                        <div class="flex items-center gap-3 mb-6 bg-white/10 backdrop-blur-md px-5 py-2 rounded-full border border-white/20">
+                            <span class="material-symbols-outlined text-white text-sm">language</span>
+                            <span class="text-white text-[10px] md:text-xs font-black tracking-[0.3em] uppercase">Lunar New Year 2026</span>
+                        </div>
+                        <h1 class="text-white text-4xl md:text-6xl font-black leading-tight mb-4 drop-shadow-2xl">Year of the Horse</h1>
+                        <div class="mt-10 flex gap-8 flex-wrap justify-center">
+                            <div class="flex flex-col items-center">
+                                <div id="intl-days" class="text-6xl md:text-8xl font-black gold-text">0</div>
+                                <div class="text-white/80 font-bold uppercase mt-2">Days</div>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div id="intl-hours" class="text-6xl md:text-8xl font-black gold-text">0</div>
+                                <div class="text-white/80 font-bold uppercase mt-2">Hours</div>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div id="intl-minutes" class="text-6xl md:text-8xl font-black gold-text">0</div>
+                                <div class="text-white/80 font-bold uppercase mt-2">Minutes</div>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div id="intl-seconds" class="text-6xl md:text-8xl font-black gold-text">0</div>
+                                <div class="text-white/80 font-bold uppercase mt-2">Seconds</div>
+                            </div>
+                        </div>
+                        <p class="mt-12 text-white/70 max-w-xl text-sm md:text-base leading-relaxed font-medium">
+                            The Lunar New Year, also known as Spring Festival, marks the beginning of a new year on the traditional lunisolar calendar.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="grid md:grid-cols-2 gap-8">
+                    <div class="p-8 rounded-[32px] bg-white dark:bg-white/5 shadow-lg">
+                        <h3 class="text-2xl font-black text-primary mb-4">🐴 Year of the Horse</h3>
+                        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                            The Horse is the seventh animal in the Chinese zodiac. People born in the Year of the Horse are considered energetic, independent, and charismatic.
+                        </p>
+                    </div>
+                    <div class="p-8 rounded-[32px] bg-white dark:bg-white/5 shadow-lg">
+                        <h3 class="text-2xl font-black text-primary mb-4">🧧 Red Envelopes</h3>
+                        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                            During Lunar New Year, red envelopes containing money are given to children and unmarried adults, symbolizing good luck and prosperity.
+                        </p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Dashboard -->
+            <div id="page-dashboard" class="page-content hidden max-w-[1000px] w-full flex flex-col gap-10">
+                <section class="p-8 md:p-12 rounded-[40px] bg-gradient-to-br from-primary/10 to-gold/10 border-2 border-primary/20">
+                    <h2 class="text-3xl md:text-4xl font-black text-primary mb-4 uppercase">Bảng Công Việc Tết</h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-8">Chuẩn bị chu đáo cho một cái Tết trọn vẹn</p>
+                    
+                    <div id="todo-list" class="space-y-4">
+                        <!-- Todo items will be inserted here -->
+                    </div>
+                    
+                    <div class="mt-6 flex gap-4">
+                        <input type="text" id="new-todo-input" placeholder="Thêm công việc mới..." class="flex-1 px-6 py-4 rounded-2xl border-2 border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 focus:border-primary outline-none font-medium">
+                        <button onclick="addTodo()" class="px-8 py-4 bg-primary text-white rounded-2xl font-black uppercase hover:scale-105 active:scale-95 transition-all shadow-lg">
+                            <span class="material-symbols-outlined">add</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="grid md:grid-cols-3 gap-6">
+                    <div class="p-6 rounded-[32px] bg-white dark:bg-white/5 shadow-lg text-center">
+                        <div class="text-5xl mb-3">📅</div>
+                        <h3 class="text-xl font-black text-primary mb-2">Ngày Tết</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">17 tháng 2, 2026</p>
+                    </div>
+                    <div class="p-6 rounded-[32px] bg-white dark:bg-white/5 shadow-lg text-center">
+                        <div class="text-5xl mb-3">🐴</div>
+                        <h3 class="text-xl font-black text-primary mb-2">Con Giáp</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">Ngọ (Ngựa)</p>
+                    </div>
+                    <div class="p-6 rounded-[32px] bg-white dark:bg-white/5 shadow-lg text-center">
+                        <div class="text-5xl mb-3">🔥</div>
+                        <h3 class="text-xl font-black text-primary mb-2">Ngũ Hành</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">Bính (Hỏa)</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Eve Page -->
+            <div id="page-eve" class="page-content hidden max-w-[1000px] w-full flex flex-col gap-10">
+                <section class="relative overflow-hidden rounded-[40px] bg-gradient-to-br from-red-900 via-red-700 to-orange-600 p-1 shadow-2xl">
+                    <div class="absolute inset-0 blossom-pattern"></div>
+                    <div class="firework" style="--delay: 0s;"></div>
+                    <div class="firework" style="--delay: 1s;"></div>
+                    <div class="firework" style="--delay: 2s;"></div>
+                    <div class="relative flex flex-col items-center justify-center text-center py-20 px-6 md:py-28">
+                        <h1 class="text-white text-5xl md:text-7xl font-black leading-tight mb-8 drop-shadow-2xl uppercase">Đêm Giao Thừa</h1>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 w-full max-w-3xl">
+                            <div class="flex flex-col items-center p-6 bg-white/10 backdrop-blur-md rounded-3xl border border-white/20">
+                                <div id="eve-days" class="text-5xl md:text-6xl font-black golden-text">0</div>
+                                <div class="text-white/80 font-bold uppercase mt-2 text-sm">Ngày</div>
+                            </div>
+                            <div class="flex flex-col items-center p-6 bg-white/10 backdrop-blur-md rounded-3xl border border-white/20">
+                                <div id="eve-hours" class="text-5xl md:text-6xl font-black golden-text">0</div>
+                                <div class="text-white/80 font-bold uppercase mt-2 text-sm">Giờ</div>
+                            </div>
+                            <div class="flex flex-col items-center p-6 bg-white/10 backdrop-blur-md rounded-3xl border border-white/20">
+                                <div id="eve-minutes" class="text-5xl md:text-6xl font-black golden-text">0</div>
+                                <div class="text-white/80 font-bold uppercase mt-2 text-sm">Phút</div>
+                            </div>
+                            <div class="flex flex-col items-center p-6 bg-white/10 backdrop-blur-md rounded-3xl border border-white/20">
+                                <div id="eve-seconds" class="text-5xl md:text-6xl font-black golden-text">0</div>
+                                <div class="text-white/80 font-bold uppercase mt-2 text-sm">Giây</div>
+                            </div>
+                        </div>
+                        <p class="mt-12 text-white/70 max-w-xl text-sm md:text-base leading-relaxed font-medium">
+                            Khoảnh khắc chuyển giao giữa năm cũ và năm mới - thời điểm thiêng liêng nhất trong năm.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="text-center p-12 rounded-[40px] bg-white/5 backdrop-blur-md border border-white/10">
+                    <h2 class="text-3xl font-black text-white mb-6">🎆 Chúc Mừng Năm Mới 2026 🎆</h2>
+                    <p class="text-xl text-white/80 italic leading-relaxed max-w-2xl mx-auto">
+                        "An khang thịnh vượng - Vạn sự như ý<br>
+                        Tài lộc dồi dào - Phúc lộc thọ khang"
+                    </p>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-12 mb-20 flex flex-col items-center text-center gap-6 px-6">
+            <div class="size-16 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-5xl">potted_plant</span>
+            </div>
+            <blockquote class="italic text-[#1b0d0f] dark:text-white/80 text-lg md:text-xl max-w-2xl">
+                "Cung chúc Tân Xuân phước vĩnh cửu – Chúc trong gia quyến được an khương."
+            </blockquote>
+            <p class="text-[#1b0d0f]/50 dark:text-white/40 text-sm">
+                © 2025 Tết Bính Ngọ Countdown. Chúc Mừng Năm Mới!
+            </p>
+        </footer>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <button onclick="toggleTheme()" class="fixed bottom-4 right-4 size-10 rounded-full bg-primary text-white flex items-center justify-center shadow-lg z-[100] hover:scale-110 transition-transform active:scale-95" title="Đổi giao diện">
+        <span class="material-symbols-outlined text-sm">contrast</span>
+    </button>
+
+    <script>
+        // Constants
+        const TET_DATE = new Date('2026-02-17T00:00:00');
+        
+        // Fortunes
+        const FORTUNES = [
+            "Năm mới vạn sự như ý, tài lộc tràn đầy!",
+            "Phúc lộc thọ khang, an khang thịnh vượng!",
+            "Sức khỏe dồi dào, công việc hanh thông!",
+            "Gia đình sum vầy, hạnh phúc viên mãn!",
+            "Tình duyên mỹ mãn, công danh rực rỡ!",
+            "Học tập tấn tới, sự nghiệp thăng hoa!",
+            "Tài chính dồi dào, tiền bạc rủng rỉnh!",
+            "May mắn luôn đồng hành, thành công chờ đón!"
+        ];
+
+        // Todo List State
+        let todos = [
+            { id: 1, text: "Dọn dẹp nhà cửa", done: true },
+            { id: 2, text: "Mua sắm hoa Tết", done: false },
+            { id: 3, text: "Chuẩn bị phong bao lì xì", done: false },
+            { id: 4, text: "Đặt bánh Chưng, bánh Tét", done: false },
+            { id: 5, text: "Gửi lời chúc người thân", done: false }
+        ];
+
+        // Countdown Timer
+        function updateCountdown() {
+            const now = new Date();
+            const diff = TET_DATE - now;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / 1000 / 60) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                // Update home page
+                document.getElementById('countdown-days').textContent = days;
+
+                // Update international page
+                document.getElementById('intl-days').textContent = days;
+                document.getElementById('intl-hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('intl-minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('intl-seconds').textContent = seconds.toString().padStart(2, '0');
+
+                // Update eve page
+                document.getElementById('eve-days').textContent = days;
+                document.getElementById('eve-hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('eve-minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('eve-seconds').textContent = seconds.toString().padStart(2, '0');
+            }
+        }
+
+        // Page Navigation
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.add('hidden');
+            });
+
+            // Show selected page
+            const targetPage = document.getElementById('page-' + pageName);
+            targetPage.classList.remove('hidden');
+            targetPage.classList.add('animate-fade-in');
+
+            // Update nav active state
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('bg-white/40', 'dark:bg-white/10');
+            });
+
+            // Auto dark mode for eve page
+            const html = document.documentElement;
+            if (pageName === 'eve') {
+                html.classList.add('dark');
+                html.classList.remove('light');
+            }
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Theme Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                html.classList.add('light');
+            } else {
+                html.classList.remove('light');
+                html.classList.add('dark');
+            }
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.textContent = 'close';
+            } else {
+                menu.classList.add('hidden');
+                icon.textContent = 'menu';
+            }
+        }
+
+        // Share Function
+        async function handleShare() {
+            const currentUrl = window.location.href;
+            
+            if (navigator.share && currentUrl.startsWith('http')) {
+                try {
+                    await navigator.share({
+                        title: 'Tết Bính Ngọ 2026',
+                        text: 'Cùng đếm ngược chào mừng Tết Nguyên Đán Bính Ngọ 2026!',
+                        url: currentUrl,
+                    });
+                } catch (error) {
+                    if (error.name !== 'AbortError') {
+                        copyToClipboard(currentUrl);
+                    }
+                }
+            } else {
+                copyToClipboard(currentUrl);
+            }
+        }
+
+        async function copyToClipboard(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                alert('Đã sao chép liên kết vào bộ nhớ tạm!');
+            } catch (err) {
+                console.error('Could not copy text: ', err);
+            }
+        }
+
+        // Fortune Generator
+        function generateFortune() {
+            const btn = document.getElementById('fortune-btn');
+            const display = document.getElementById('fortune-display');
+            
+            btn.disabled = true;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">cyclone</span>Đang xin quẻ...';
+            
+            setTimeout(() => {
+                const randomFortune = FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
+                display.innerHTML = `
+                    <div class="animate-fade-in">
+                        <span class="material-symbols-outlined text-gold text-4xl mb-2">stars</span>
+                        <p class="text-lg font-bold italic text-primary">"${randomFortune}"</p>
+                    </div>
+                `;
+                display.className = 'p-8 rounded-[32px] min-h-[150px] flex items-center justify-center text-center transition-all bg-gold/10 border-2 border-gold/30';
+                
+                btn.disabled = false;
+                btn.innerHTML = '<span class="material-symbols-outlined">auto_fix</span>Gieo quẻ ngay';
+            }, 1500);
+        }
+
+        // Todo List Functions
+        function renderTodos() {
+            const container = document.getElementById('todo-list');
+            container.innerHTML = todos.map(todo => `
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-white/5 border-2 ${todo.done ? 'border-green-500/30 bg-green-50 dark:bg-green-900/10' : 'border-gray-200 dark:border-white/10'}">
+                    <input type="checkbox" ${todo.done ? 'checked' : ''} onchange="toggleTodo(${todo.id})" class="size-6 rounded-lg cursor-pointer">
+                    <span class="flex-1 font-medium ${todo.done ? 'line-through text-gray-400' : 'text-gray-700 dark:text-gray-200'}">${todo.text}</span>
+                    <button onclick="deleteTodo(${todo.id})" class="text-red-500 hover:text-red-700 hover:scale-110 transition-all">
+                        <span class="material-symbols-outlined">delete</span>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function toggleTodo(id) {
+            const todo = todos.find(t => t.id === id);
+            if (todo) {
+                todo.done = !todo.done;
+                renderTodos();
+            }
+        }
+
+        function deleteTodo(id) {
+            todos = todos.filter(t => t.id !== id);
+            renderTodos();
+        }
+
+        function addTodo() {
+            const input = document.getElementById('new-todo-input');
+            const text = input.value.trim();
+            
+            if (text) {
+                const newId = Math.max(...todos.map(t => t.id), 0) + 1;
+                todos.push({ id: newId, text, done: false });
+                input.value = '';
+                renderTodos();
+            }
+        }
+
+        // Allow Enter key to add todo
+        document.addEventListener('DOMContentLoaded', () => {
+            const input = document.getElementById('new-todo-input');
+            if (input) {
+                input.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        addTodo();
+                    }
+                });
+            }
+        });
+
+        // Initialize
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        renderTodos();
+        showPage('home');
+    </script>
+</body>
+</html>
